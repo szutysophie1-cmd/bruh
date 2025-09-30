@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Focus Test</title>
+  <style>
+    body {
+      margin: 0;
+      background: black;
+      color: white;
+      font-family: sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      overflow: hidden;
+      text-align: center;
+    }
+    #scare {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: black;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      flex-direction: column;
+    }
+    #scare img {
+      max-width: 100%;
+      max-height: 100%;
+    }
+    button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      font-size: 16px;
+      border: none;
+      background: white;
+      color: black;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div id="message">
+    <h1>Focus on the center for a few seconds...</h1>
+    <p>Don’t move your eyes.</p>
+    <img src="https://i.imgur.com/7kG1VlW.jpg" alt="bait image" width="500" />
+  </div>
+
+  <div id="scare">
+    <img src="https://i.imgur.com/3W0z7yZ.jpg" alt="SCARY FACE" />
+    <audio id="scream" src="https://www.soundjay.com/human/sounds/scream-01.mp3" preload="auto"></audio>
+    <button onclick="hideScare()">Close</button>
+  </div>
+
+  <script>
+    const scare = document.getElementById('scare');
+    const scream = document.getElementById('scream');
+
+    function showScare() {
+      scare.style.display = 'flex';
+      scream.play().catch(() => {
+        document.body.addEventListener('click', () => {
+          scream.play().catch(()=>{});
+        }, { once: true });
+      });
+    }
+
+    function hideScare() {
+      scare.style.display = 'none';
+      scream.pause();
+      scream.currentTime = 0;
+    }
+
+    setTimeout(showScare, 7000);
+  </script>
+</body>
+</html>
